@@ -2446,5 +2446,11 @@
   "workspace.zoomControls": "縮放控制項",
   "workspace.zoomIn": "放大",
   "workspace.zoomLevel": "縮放比例",
-  "workspace.zoomOut": "縮小"
+  "workspace.zoomOut": "縮小",
+  "app.Theme": "主題",
+  "app.Light": "淺色",
+  "app.Dark": "深色",
+  "app.Uses dark mode when your device is set to dark.": "當您的裝置設定為深色時使用深色模式。",
+  "app.Dark backgrounds, lighter text and lines across Doory. Your designs are not changed.": "整個 Doory 使用深色背景、淺色文字和線條。您的設計不會被更改。",
+  "cmd.viewDarkMode": "深色模式"
 }

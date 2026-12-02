@@ -1165,6 +1165,7 @@ const english = {
     viewGrid: 'Toggle grid',
     viewGuides: 'Toggle smart guides',
     viewSnapping: 'Toggle snapping',
+    viewDarkMode: 'Dark mode',
     viewHighContrast: 'High contrast',
     pageAdd: 'Add page',
     pageDuplicate: 'Duplicate page',

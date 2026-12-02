@@ -2,6 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { CONTRAST_KEY, setContrastPreference } from '@/lib/contrast'
+import { THEME_KEY, setThemePreference } from '@/lib/theme'
 import { renderApp } from '@/test/app'
 import { makeConfig, makeDesign, makeUser, page } from '@/test/factories'
 
@@ -140,18 +141,37 @@ describe('settings: password', () => {
 })
 
 describe('settings: accessibility', () => {
-  afterEach(() => setContrastPreference('system'))
+  afterEach(() => {
+    setContrastPreference('system')
+    setThemePreference('system')
+  })
+
+  it('switches dark mode on and off in this browser', async () => {
+    renderApp('/settings', { user: makeUser() })
+    const card = within(await screen.findByRole('region', { name: 'Accessibility' }))
+    const theme = within(card.getByRole('group', { name: 'Theme' }))
+    expect(theme.getByRole('radio', { name: 'Match my device' })).toBeChecked()
+    expect(document.documentElement.hasAttribute('data-theme')).toBe(false)
+    await userEvent.click(theme.getByRole('radio', { name: 'Dark' }))
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(localStorage.getItem(THEME_KEY)).toBe('dark')
+    await userEvent.click(theme.getByRole('radio', { name: 'Light' }))
+    expect(document.documentElement.hasAttribute('data-theme')).toBe(false)
+    expect(localStorage.getItem(THEME_KEY)).toBe('light')
+  })
 
   it('matches the device by default and switches high contrast on and off in this browser', async () => {
     renderApp('/settings', { user: makeUser() })
     const card = within(await screen.findByRole('region', { name: 'Accessibility' }))
-    expect(card.getByRole('radio', { name: 'Match my device' })).toBeChecked()
-    expect(card.getByRole('radio', { name: 'Match my device' })).toHaveAccessibleDescription('Uses high contrast when your device asks for more contrast.')
+    // The Theme group also offers "Match my device", so scope the contrast assertions to the Contrast group.
+    const contrast = within(card.getByRole('group', { name: 'Contrast' }))
+    expect(contrast.getByRole('radio', { name: 'Match my device' })).toBeChecked()
+    expect(contrast.getByRole('radio', { name: 'Match my device' })).toHaveAccessibleDescription('Uses high contrast when your device asks for more contrast.')
     expect(document.documentElement.hasAttribute('data-contrast')).toBe(false)
-    await userEvent.click(card.getByRole('radio', { name: 'High contrast' }))
+    await userEvent.click(contrast.getByRole('radio', { name: 'High contrast' }))
     expect(document.documentElement.dataset.contrast).toBe('more')
     expect(localStorage.getItem(CONTRAST_KEY)).toBe('more')
-    await userEvent.click(card.getByRole('radio', { name: 'Match my device' }))
+    await userEvent.click(contrast.getByRole('radio', { name: 'Match my device' }))
     expect(document.documentElement.hasAttribute('data-contrast')).toBe(false)
     expect(localStorage.getItem(CONTRAST_KEY)).toBeNull()
   })

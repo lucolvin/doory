@@ -2446,5 +2446,11 @@
   "workspace.zoomControls": "Zoom controls",
   "workspace.zoomIn": "Zoom in",
   "workspace.zoomLevel": "Zoom level",
-  "workspace.zoomOut": "Zoom out"
+  "workspace.zoomOut": "Zoom out",
+  "app.Theme": "Theme",
+  "app.Light": "Light",
+  "app.Dark": "Dark",
+  "app.Uses dark mode when your device is set to dark.": "Uses dark mode when your device is set to dark.",
+  "app.Dark backgrounds, lighter text and lines across Doory. Your designs are not changed.": "Dark backgrounds, lighter text and lines across Doory. Your designs are not changed.",
+  "cmd.viewDarkMode": "Dark mode"
 }

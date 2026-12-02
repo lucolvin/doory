@@ -1,5 +1,6 @@
 import { msg, activateLocale } from '@/i18n/catalog'
 import { type ContrastPreference, setContrastPreference, useContrast } from '@/lib/contrast'
+import { type ThemePreference, setThemePreference, useTheme } from '@/lib/theme'
 import { getLocale, subscribeLocale, type Locale } from '@/i18n/locale'
 import { useSyncExternalStore } from 'react'
 import { RadioGroup, Select, type RadioOption } from '@/ui'
@@ -12,9 +13,16 @@ const CONTRAST_OPTIONS: Array<{ value: ContrastPreference; label: string; descri
   { value: 'more', label: "High contrast", description: "Darker text, borders and focus rings across Doory. Your designs are not changed." },
 ]
 
-/** Kept in this browser (src/lib/contrast.ts), so it applies at once with no request, and also for signed-out pages. */
+const THEME_OPTIONS: Array<{ value: ThemePreference; label: string; description?: string }> = [
+  { value: 'system', label: "Match my device", description: "Uses dark mode when your device is set to dark." },
+  { value: 'light', label: "Light" },
+  { value: 'dark', label: "Dark", description: "Dark backgrounds, lighter text and lines across Doory. Your designs are not changed." },
+]
+
+/** Kept in this browser (src/lib/contrast.ts, src/lib/theme.ts), so it applies at once with no request, and also for signed-out pages. */
 export function AccessibilitySection() {
   const { preference } = useContrast()
+  const { preference: themePreference } = useTheme()
   const locale = useSyncExternalStore(subscribeLocale, getLocale, () => 'en')
   return (
     <SettingsCard id="accessibility" title={msg("Accessibility")} description={msg("Saved in this browser, so each device keeps its own choice.")}>
@@ -28,6 +36,7 @@ export function AccessibilitySection() {
           { value: 'zh-TW', label: '繁體中文' },
         ]}
       />
+      <RadioGroup legend={msg("Theme")} options={THEME_OPTIONS.map((option): RadioOption<ThemePreference> => ({ ...option, label: msg(option.label), description: option.description && msg(option.description) }))} value={themePreference} onChange={setThemePreference} />
       <RadioGroup legend={msg("Contrast")} options={CONTRAST_OPTIONS.map((option): RadioOption<ContrastPreference> => ({ ...option, label: msg(option.label), description: option.description && msg(option.description) }))} value={preference} onChange={setContrastPreference} />
     </SettingsCard>
   )

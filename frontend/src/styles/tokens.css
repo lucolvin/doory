@@ -137,6 +137,66 @@
 }
 
 /*
+ * Dark mode: the lilac theme on deep violet-charcoal surfaces. Set on <html> by src/lib/theme.ts.
+ * Semantic colours only — the raw brand scale, --ink/--paper (the bunny's illustration colours), the transparency
+ * checkerboard and the slideshow stage are left alone, so designs, transparency previews and exports look the same.
+ * The canvas engine (editor/engine/objects/theme.ts) reads --selection-color, --guide-color and
+ * --color-canvas-workspace from here, so selection handles and the workspace follow the theme automatically.
+ */
+:root[data-theme='dark'] {
+  /* Surfaces */
+  --color-bg: #13111c;
+  --color-bg-subtle: #191622;
+  --color-bg-muted: #221d2e;
+  --color-surface: #1c1926;
+  --color-surface-raised: #252031;
+  --color-canvas-workspace: #0e0c15; /* darker than the panels so the artboard reads as a lit page */
+  --color-border: #322c40;
+  --color-border-strong: #473e5a;
+  --color-text: #f2eefb;
+  --color-text-muted: #b6adc6;
+  --color-text-subtle: #9a90ad;
+  --color-overlay: rgb(8 6 14 / 0.6);
+
+  /* Brand & CTA: light lilac pills with dark text, so the monochrome look inverts cleanly and the accent still
+     reads on dark surfaces when it is used as an icon or link colour. */
+  --color-brand: #cbbdff;
+  --color-brand-hover: #d9cfff;
+  --color-brand-active: #ece6ff;
+  --color-brand-soft: #241d3c;
+  --color-brand-soft-hover: #2f2650;
+  --color-on-brand: #1a1430;
+  --accent-lilac: #b3a4ff;
+  --color-cta: #b9a7ff;
+  --color-cta-hover: #cabcff;
+  --color-on-cta: #170f33;
+  --color-cta-shadow: rgb(0 0 0 / 0.55);
+
+  --selection-color: #a996f5; /* violet-400: brighter handles on the dark workspace */
+  --guide-color: #f17fae;
+  --focus-ring: 0 0 0 3px rgb(169 150 245 / 0.5);
+
+  /* Status: brighter bases for contrast on dark, dark translucent washes instead of the pale light-theme softs. */
+  --color-success: #4ade80;
+  --color-success-soft: rgb(34 197 94 / 0.16);
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgb(245 158 11 / 0.16);
+  --color-danger: #f87171;
+  --color-danger-soft: rgb(239 68 68 / 0.16);
+  --color-info: #60a5fa;
+  --color-info-soft: rgb(59 130 246 / 0.16);
+
+  /* Depth: black shadows read on dark, and the artboard keeps its lift. */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 1px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45), 0 2px 4px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 18px 40px rgb(0 0 0 / 0.55), 0 4px 10px rgb(0 0 0 / 0.4);
+  --shadow-artboard: 0 2px 6px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.55);
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.06), 0 2px 0 rgb(0 0 0 / 0.3), 0 28px 50px -18px rgb(0 0 0 / 0.65);
+
+  color-scheme: dark;
+}
+
+/*
  * High contrast: the same light theme with darker text, lines and focus rings. Set on <html> by src/lib/contrast.ts.
  * Colours only, and never the page, workspace or stage backgrounds, so presenting and exports look the same.
  */
@@ -156,6 +216,27 @@
   /* One shadow, so the `inset var(--focus-ring)` rings keep working. */
   --focus-ring: 0 0 0 3px var(--violet-800);
   --shadow-artboard: 0 0 0 1px var(--color-border-strong), 0 2px 6px rgb(60 40 110 / 0.12);
+}
+
+/*
+ * Dark + high contrast: brighter text, lines and accents on the dark surfaces. Two attribute selectors, so it beats
+ * both single blocks whatever their order, and it re-sets every token the high-contrast block does (whose light-theme
+ * values would be unreadable on dark).
+ */
+:root[data-theme='dark'][data-contrast='more'] {
+  --color-text-muted: #e6dff4; /* near-white on the dark surfaces and washes */
+  --color-text-subtle: #d4cbe6;
+  --color-border: #8579a0; /* at least 3:1 on every dark surface */
+  --color-border-strong: #968ab2;
+  --accent-lilac: #d6c9ff;
+  --selection-color: #c7b9ff;
+  --guide-color: #ff9ec4;
+  --color-success: #86efac;
+  --color-warning: #fcd34d;
+  --color-danger: #fca5a5;
+  --color-info: #93c5fd;
+  --focus-ring: 0 0 0 3px #c7b9ff;
+  --shadow-artboard: 0 0 0 1px var(--color-border-strong), 0 2px 6px rgb(0 0 0 / 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {

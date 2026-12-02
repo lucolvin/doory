@@ -1,5 +1,6 @@
 import { ChevronDown, Copy, Download, History, Menu as MenuIcon, Presentation, Share2, SlidersHorizontal, Users } from 'lucide-react'
 import { useContrast } from '@/lib/contrast'
+import { useTheme } from '@/lib/theme'
 import { useSizePresets } from '@/lib/sizePresets'
 import { getPageSize } from './engine/pageSizes'
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
@@ -255,6 +256,7 @@ export function TopBar({ start, end, onTitle, onPresent }: TopBarProps) {
   const notesOpen = useNotesOpen()
   const timelineOpen = useTimelineView().open
   const highContrast = useContrast().effective === 'more'
+  const dark = useTheme().effective === 'dark'
   const guideCount = useEditorState((s) => s.doc.pages.find((p) => p.id === s.activePageId)?.guides?.length ?? 0)
   // Re-read when the server's size presets arrive: they say which sizes have a safe zone.
   useSizePresets()
@@ -322,6 +324,7 @@ export function TopBar({ start, end, onTitle, onPresent }: TopBarProps) {
     { ...cmd('view.notes'), checked: notesOpen },
     { ...cmd('view.timeline'), checked: timelineOpen },
     cmd('view.playPage'),
+    { ...cmd('view.darkMode'), checked: dark },
     { ...cmd('view.highContrast'), checked: highContrast },
     { id: 'v2', separator: true },
     cmd('file.shortcuts'),
